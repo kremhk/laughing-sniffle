@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты PartyPhone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <a class="logo" href="index.html">PartyPhone</a>
+        <nav class="site-nav">
+          <a href="kit.html">Комплектация</a>
+          <a href="custom.html">Под заказ</a>
+          <a href="reviews.html">Отзывы</a>
+          <a href="delivery.html">Оплата и доставка</a>
+          <a href="faq.html">Q&amp;A</a>
+          <a href="contacts.html" class="is-active">Контакты</a>
+        </nav>
+        <a class="button button--ghost" href="contacts.html">Заказать</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="shell narrow">
+          <p class="eyebrow">Контакты</p>
+          <h1>Свяжитесь с PartyPhone</h1>
+          <p class="lead">Доступны телефон, мессенджеры, шоу-рум в Москве и форма обратной связи.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell contact-layout">
+          <div>
+            <h2>Как нас найти</h2>
+            <ul class="contact-list">
+              <li><strong>Телефон:</strong> +7 (900) 123-45-67</li>
+              <li><strong>Email:</strong> hello@partyphone.ru</li>
+              <li><strong>Telegram:</strong> @partyphone</li>
+              <li><strong>Шоу-рум:</strong> Москва, Берсеневская набережная, 16</li>
+              <li><strong>Время работы:</strong> ежедневно с 10:00 до 20:00</li>
+            </ul>
+            <p>Записывайтесь заранее, чтобы увидеть производство и протестировать шарманку вживую.</p>
+          </div>
+          <form class="contact-form">
+            <label>
+              Имя
+              <input type="text" placeholder="Как к вам обращаться?" required />
+            </label>
+            <label>
+              Email или телефон
+              <input type="text" placeholder="Контакт для связи" required />
+            </label>
+            <label>
+              Задача
+              <textarea placeholder="Расскажите о проекте или формате" required></textarea>
+            </label>
+            <button class="button button--full" type="submit">Отправить</button>
+            <p class="policy">Нажимая кнопку, вы соглашаетесь с обработкой данных.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <p>© PartyPhone, 2024.</p>
+        <div class="footer-links">
+          <a href="delivery.html">Условия</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contacts.html">Связаться</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
