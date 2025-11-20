@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night City Cyberclub — Бронирование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Night City Cyberclub</p>
+      <h1>Живая схема клуба и бронь за пару кликов</h1>
+      <p class="lead">Выбирайте любимое место на интерактивной карте, фиксируйте время и получайте подтверждение без бесконечных Google-таблиц.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary" data-scroll="booking">Забронировать</button>
+        <button class="btn btn--ghost" data-scroll="schedule">Посмотреть занятость</button>
+      </div>
+    </div>
+    <div class="hero__stats">
+      <div>
+        <p class="stat__value" id="statFree">37</p>
+        <p class="stat__label">свободных мест сегодня</p>
+      </div>
+      <div>
+        <p class="stat__value">24/7</p>
+        <p class="stat__label">режим работы</p>
+      </div>
+      <div>
+        <p class="stat__value">PS / PC</p>
+        <p class="stat__label">геймерские зоны</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="booking">
+      <div class="panel__map">
+        <div class="panel__heading">
+          <div>
+            <p class="eyebrow">План клуба</p>
+            <h2>Выберите место на карте</h2>
+          </div>
+          <div class="legend">
+            <span class="legend__item"><span class="dot dot--pc"></span>PC</span>
+            <span class="legend__item"><span class="dot dot--ps"></span>PlayStation</span>
+            <span class="legend__item"><span class="dot dot--vip"></span>VIP</span>
+          </div>
+        </div>
+        <div class="map-grid" id="map"></div>
+      </div>
+
+      <div class="panel__form">
+        <h2>Бронь и детали</h2>
+        <form id="bookingForm">
+          <label class="field">
+            <span>Имя / ник</span>
+            <input name="name" type="text" placeholder="DoomSlayer" required />
+          </label>
+
+          <label class="field">
+            <span>Контактный телефон</span>
+            <input name="phone" type="tel" placeholder="+7 999 123-45-67" required />
+          </label>
+
+          <div class="field field--split">
+            <label>
+              <span>Дата</span>
+              <input name="date" type="date" required />
+            </label>
+            <label>
+              <span>Начало</span>
+              <input name="time" type="time" min="08:00" max="23:59" required />
+            </label>
+            <label>
+              <span>Длительность</span>
+              <select name="duration" required>
+                <option value="60">1 час</option>
+                <option value="90">1.5 часа</option>
+                <option value="120" selected>2 часа</option>
+                <option value="180">3 часа</option>
+                <option value="240">4 часа</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Выбранное место</span>
+            <div class="selected-seat" id="selectedSeat">Пока не выбрано</div>
+          </div>
+
+          <label class="field">
+            <span>Комментарий</span>
+            <textarea name="comment" rows="3" placeholder="Нужна клавиатура с низким ходом"></textarea>
+          </label>
+
+          <button class="btn btn--primary" type="submit">Забронировать</button>
+          <p class="muted" id="formMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel panel--light" id="schedule">
+      <div class="panel__heading">
+        <div>
+          <p class="eyebrow">Занятость</p>
+          <h2>Ближайшие брони</h2>
+        </div>
+        <div class="filters">
+          <label>
+            <span>Дата</span>
+            <input type="date" id="filterDate" />
+          </label>
+          <label>
+            <span>Зона</span>
+            <select id="filterZone">
+              <option value="all">Все</option>
+              <option value="E">E — турнирная</option>
+              <option value="F">F — стримерская</option>
+              <option value="Q">Q — VIP</option>
+              <option value="R">R — дуэли</option>
+              <option value="N">N — тактическая</option>
+              <option value="T">T — шутеры</option>
+              <option value="W">W — PS двойки</option>
+              <option value="L">L — правая группа</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="booking-list" id="bookingList">
+        <p class="muted">Здесь появятся ближайшие брони.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Night City Cyberclub © 2024 · ул. Сайбервью, 15 · +7 (900) 777-77-77</p>
+  </footer>
+
+  <template id="bookingCard">
+    <article class="booking-card">
+      <div class="booking-card__header">
+        <span class="badge">Место <strong data-seat></strong></span>
+        <span class="badge badge--ghost" data-zone></span>
+      </div>
+      <p class="booking-card__time" data-time></p>
+      <p class="booking-card__user" data-user></p>
+      <p class="booking-card__meta" data-meta></p>
+    </article>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
